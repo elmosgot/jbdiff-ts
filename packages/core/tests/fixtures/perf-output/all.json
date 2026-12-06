@@ -1,0 +1,654 @@
+{
+  "simple": {
+    "name": "simple",
+    "policy": "DEFAULT",
+    "before": "foo bar baz\n",
+    "after": "foo qux baz\n",
+    "blocks": [
+      {
+        "offsets": {
+          "start1": 0,
+          "end1": 12,
+          "start2": 0,
+          "end2": 12
+        },
+        "newlines1": 1,
+        "newlines2": 1,
+        "fragments": [
+          {
+            "startOffset1": 4,
+            "endOffset1": 7,
+            "startOffset2": 4,
+            "endOffset2": 7
+          }
+        ]
+      }
+    ],
+    "parts": [
+      [
+        2,
+        "foo "
+      ],
+      [
+        3,
+        "foo "
+      ],
+      [
+        1,
+        "bar"
+      ],
+      [
+        4,
+        "qux"
+      ],
+      [
+        2,
+        " baz\n"
+      ],
+      [
+        3,
+        " baz\n"
+      ]
+    ],
+    "partsSplit": [
+      [
+        2,
+        "foo "
+      ],
+      [
+        3,
+        "foo "
+      ],
+      [
+        1,
+        "bar"
+      ],
+      [
+        4,
+        "qux"
+      ],
+      [
+        2,
+        " baz"
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        3,
+        " baz"
+      ],
+      [
+        3,
+        "\n"
+      ]
+    ]
+  },
+  "multiLine": {
+    "name": "multiLine",
+    "policy": "DEFAULT",
+    "before": "line1\nline2\nline3\n",
+    "after": "line1\nlineX\nline3\nline4\n",
+    "blocks": [
+      {
+        "offsets": {
+          "start1": 6,
+          "end1": 12,
+          "start2": 6,
+          "end2": 12
+        },
+        "newlines1": 1,
+        "newlines2": 1,
+        "fragments": [
+          {
+            "startOffset1": 0,
+            "endOffset1": 5,
+            "startOffset2": 0,
+            "endOffset2": 5
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start1": 18,
+          "end1": 18,
+          "start2": 18,
+          "end2": 24
+        },
+        "newlines1": 0,
+        "newlines2": 1,
+        "fragments": [
+          {
+            "startOffset1": 0,
+            "endOffset1": 0,
+            "startOffset2": 0,
+            "endOffset2": 6
+          }
+        ]
+      }
+    ],
+    "parts": [
+      [
+        2,
+        "line1\n"
+      ],
+      [
+        3,
+        "line1\n"
+      ],
+      [
+        1,
+        "line2"
+      ],
+      [
+        4,
+        "lineX"
+      ],
+      [
+        2,
+        "\nline3\n"
+      ],
+      [
+        3,
+        "\nline3\n"
+      ],
+      [
+        4,
+        "line4\n"
+      ]
+    ],
+    "partsSplit": [
+      [
+        2,
+        "line1"
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        3,
+        "line1"
+      ],
+      [
+        3,
+        "\n"
+      ],
+      [
+        1,
+        "line2"
+      ],
+      [
+        4,
+        "lineX"
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        2,
+        "line3"
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        3,
+        "\n"
+      ],
+      [
+        3,
+        "line3"
+      ],
+      [
+        3,
+        "\n"
+      ],
+      [
+        4,
+        "line4"
+      ],
+      [
+        4,
+        "\n"
+      ]
+    ]
+  },
+  "nonBmp": {
+    "name": "nonBmp",
+    "policy": "DEFAULT",
+    "before": "a😀b\nc😁d\n",
+    "after": "a😀x\nc😂d\n",
+    "blocks": [
+      {
+        "offsets": {
+          "start1": 0,
+          "end1": 4,
+          "start2": 0,
+          "end2": 4
+        },
+        "newlines1": 1,
+        "newlines2": 1,
+        "fragments": [
+          {
+            "startOffset1": 2,
+            "endOffset1": 3,
+            "startOffset2": 2,
+            "endOffset2": 3
+          }
+        ]
+      },
+      {
+        "offsets": {
+          "start1": 4,
+          "end1": 8,
+          "start2": 4,
+          "end2": 8
+        },
+        "newlines1": 1,
+        "newlines2": 1,
+        "fragments": [
+          {
+            "startOffset1": 1,
+            "endOffset1": 2,
+            "startOffset2": 1,
+            "endOffset2": 2
+          }
+        ]
+      }
+    ],
+    "parts": [
+      [
+        2,
+        "a😀"
+      ],
+      [
+        3,
+        "a😀"
+      ],
+      [
+        1,
+        "b"
+      ],
+      [
+        4,
+        "x"
+      ],
+      [
+        2,
+        "\nc"
+      ],
+      [
+        3,
+        "\nc"
+      ],
+      [
+        1,
+        "😁"
+      ],
+      [
+        4,
+        "😂"
+      ],
+      [
+        2,
+        "d\n"
+      ],
+      [
+        3,
+        "d\n"
+      ]
+    ],
+    "partsSplit": [
+      [
+        2,
+        "a😀"
+      ],
+      [
+        3,
+        "a😀"
+      ],
+      [
+        1,
+        "b"
+      ],
+      [
+        4,
+        "x"
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        2,
+        "c"
+      ],
+      [
+        3,
+        "\n"
+      ],
+      [
+        3,
+        "c"
+      ],
+      [
+        1,
+        "😁"
+      ],
+      [
+        4,
+        "😂"
+      ],
+      [
+        2,
+        "d"
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        3,
+        "d"
+      ],
+      [
+        3,
+        "\n"
+      ]
+    ]
+  },
+  "crlf": {
+    "name": "crlf",
+    "policy": "DEFAULT",
+    "before": "one\r\ntwo\r\nthree\r\n",
+    "after": "one\r\ntwoX\r\nthree\r\n",
+    "blocks": [
+      {
+        "offsets": {
+          "start1": 5,
+          "end1": 10,
+          "start2": 5,
+          "end2": 11
+        },
+        "newlines1": 1,
+        "newlines2": 1,
+        "fragments": [
+          {
+            "startOffset1": 0,
+            "endOffset1": 4,
+            "startOffset2": 0,
+            "endOffset2": 5
+          }
+        ]
+      }
+    ],
+    "parts": [
+      [
+        2,
+        "one\r\n"
+      ],
+      [
+        3,
+        "one\r\n"
+      ],
+      [
+        1,
+        "two\r"
+      ],
+      [
+        4,
+        "twoX\r"
+      ],
+      [
+        2,
+        "\nthree\r\n"
+      ],
+      [
+        3,
+        "\nthree\r\n"
+      ]
+    ],
+    "partsSplit": [
+      [
+        2,
+        "one\r"
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        3,
+        "one\r"
+      ],
+      [
+        3,
+        "\n"
+      ],
+      [
+        1,
+        "two\r"
+      ],
+      [
+        4,
+        "twoX\r"
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        2,
+        "three\r"
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        3,
+        "\n"
+      ],
+      [
+        3,
+        "three\r"
+      ],
+      [
+        3,
+        "\n"
+      ]
+    ]
+  },
+  "trimPolicy": {
+    "name": "trimPolicy",
+    "policy": "TRIM_WHITESPACES",
+    "before": "  hello world  \n  foo  \n",
+    "after": "hello world\n  bar  \n",
+    "blocks": [
+      {
+        "offsets": {
+          "start1": 16,
+          "end1": 24,
+          "start2": 12,
+          "end2": 20
+        },
+        "newlines1": 1,
+        "newlines2": 1,
+        "fragments": [
+          {
+            "startOffset1": 2,
+            "endOffset1": 5,
+            "startOffset2": 2,
+            "endOffset2": 5
+          }
+        ]
+      }
+    ],
+    "parts": [
+      [
+        2,
+        "  hello world  \n  "
+      ],
+      [
+        3,
+        "hello world\n  "
+      ],
+      [
+        1,
+        "foo"
+      ],
+      [
+        4,
+        "bar"
+      ],
+      [
+        2,
+        "  \n"
+      ],
+      [
+        3,
+        "  \n"
+      ]
+    ],
+    "partsSplit": [
+      [
+        2,
+        "  hello world  "
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        2,
+        "  "
+      ],
+      [
+        3,
+        "hello world"
+      ],
+      [
+        3,
+        "\n"
+      ],
+      [
+        3,
+        "  "
+      ],
+      [
+        1,
+        "foo"
+      ],
+      [
+        4,
+        "bar"
+      ],
+      [
+        2,
+        "  "
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        3,
+        "  "
+      ],
+      [
+        3,
+        "\n"
+      ]
+    ]
+  },
+  "midLineRename": {
+    "name": "midLineRename",
+    "policy": "DEFAULT",
+    "before": "        $linkingCache,\n",
+    "after": "        $requestData,\n",
+    "blocks": [
+      {
+        "offsets": {
+          "start1": 0,
+          "end1": 23,
+          "start2": 0,
+          "end2": 22
+        },
+        "newlines1": 1,
+        "newlines2": 1,
+        "fragments": [
+          {
+            "startOffset1": 9,
+            "endOffset1": 21,
+            "startOffset2": 9,
+            "endOffset2": 20
+          }
+        ]
+      }
+    ],
+    "parts": [
+      [
+        2,
+        "        $"
+      ],
+      [
+        3,
+        "        $"
+      ],
+      [
+        1,
+        "linkingCache"
+      ],
+      [
+        4,
+        "requestData"
+      ],
+      [
+        2,
+        ",\n"
+      ],
+      [
+        3,
+        ",\n"
+      ]
+    ],
+    "partsSplit": [
+      [
+        2,
+        "        $"
+      ],
+      [
+        3,
+        "        $"
+      ],
+      [
+        1,
+        "linkingCache"
+      ],
+      [
+        4,
+        "requestData"
+      ],
+      [
+        2,
+        ","
+      ],
+      [
+        2,
+        "\n"
+      ],
+      [
+        3,
+        ","
+      ],
+      [
+        3,
+        "\n"
+      ]
+    ]
+  }
+}

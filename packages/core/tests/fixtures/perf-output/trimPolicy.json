@@ -1,0 +1,102 @@
+{
+  "name": "trimPolicy",
+  "policy": "TRIM_WHITESPACES",
+  "before": "  hello world  \n  foo  \n",
+  "after": "hello world\n  bar  \n",
+  "blocks": [
+    {
+      "offsets": {
+        "start1": 16,
+        "end1": 24,
+        "start2": 12,
+        "end2": 20
+      },
+      "newlines1": 1,
+      "newlines2": 1,
+      "fragments": [
+        {
+          "startOffset1": 2,
+          "endOffset1": 5,
+          "startOffset2": 2,
+          "endOffset2": 5
+        }
+      ]
+    }
+  ],
+  "parts": [
+    [
+      2,
+      "  hello world  \n  "
+    ],
+    [
+      3,
+      "hello world\n  "
+    ],
+    [
+      1,
+      "foo"
+    ],
+    [
+      4,
+      "bar"
+    ],
+    [
+      2,
+      "  \n"
+    ],
+    [
+      3,
+      "  \n"
+    ]
+  ],
+  "partsSplit": [
+    [
+      2,
+      "  hello world  "
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      2,
+      "  "
+    ],
+    [
+      3,
+      "hello world"
+    ],
+    [
+      3,
+      "\n"
+    ],
+    [
+      3,
+      "  "
+    ],
+    [
+      1,
+      "foo"
+    ],
+    [
+      4,
+      "bar"
+    ],
+    [
+      2,
+      "  "
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      3,
+      "  "
+    ],
+    [
+      3,
+      "\n"
+    ]
+  ]
+}
