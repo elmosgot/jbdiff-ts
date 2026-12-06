@@ -1,0 +1,132 @@
+{
+  "name": "multiLine",
+  "policy": "DEFAULT",
+  "before": "line1\nline2\nline3\n",
+  "after": "line1\nlineX\nline3\nline4\n",
+  "blocks": [
+    {
+      "offsets": {
+        "start1": 6,
+        "end1": 12,
+        "start2": 6,
+        "end2": 12
+      },
+      "newlines1": 1,
+      "newlines2": 1,
+      "fragments": [
+        {
+          "startOffset1": 0,
+          "endOffset1": 5,
+          "startOffset2": 0,
+          "endOffset2": 5
+        }
+      ]
+    },
+    {
+      "offsets": {
+        "start1": 18,
+        "end1": 18,
+        "start2": 18,
+        "end2": 24
+      },
+      "newlines1": 0,
+      "newlines2": 1,
+      "fragments": [
+        {
+          "startOffset1": 0,
+          "endOffset1": 0,
+          "startOffset2": 0,
+          "endOffset2": 6
+        }
+      ]
+    }
+  ],
+  "parts": [
+    [
+      2,
+      "line1\n"
+    ],
+    [
+      3,
+      "line1\n"
+    ],
+    [
+      1,
+      "line2"
+    ],
+    [
+      4,
+      "lineX"
+    ],
+    [
+      2,
+      "\nline3\n"
+    ],
+    [
+      3,
+      "\nline3\n"
+    ],
+    [
+      4,
+      "line4\n"
+    ]
+  ],
+  "partsSplit": [
+    [
+      2,
+      "line1"
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      3,
+      "line1"
+    ],
+    [
+      3,
+      "\n"
+    ],
+    [
+      1,
+      "line2"
+    ],
+    [
+      4,
+      "lineX"
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      2,
+      "line3"
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      3,
+      "\n"
+    ],
+    [
+      3,
+      "line3"
+    ],
+    [
+      3,
+      "\n"
+    ],
+    [
+      4,
+      "line4"
+    ],
+    [
+      4,
+      "\n"
+    ]
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "name": "simple",
+  "policy": "DEFAULT",
+  "before": "foo bar baz\n",
+  "after": "foo qux baz\n",
+  "blocks": [
+    {
+      "offsets": {
+        "start1": 0,
+        "end1": 12,
+        "start2": 0,
+        "end2": 12
+      },
+      "newlines1": 1,
+      "newlines2": 1,
+      "fragments": [
+        {
+          "startOffset1": 4,
+          "endOffset1": 7,
+          "startOffset2": 4,
+          "endOffset2": 7
+        }
+      ]
+    }
+  ],
+  "parts": [
+    [
+      2,
+      "foo "
+    ],
+    [
+      3,
+      "foo "
+    ],
+    [
+      1,
+      "bar"
+    ],
+    [
+      4,
+      "qux"
+    ],
+    [
+      2,
+      " baz\n"
+    ],
+    [
+      3,
+      " baz\n"
+    ]
+  ],
+  "partsSplit": [
+    [
+      2,
+      "foo "
+    ],
+    [
+      3,
+      "foo "
+    ],
+    [
+      1,
+      "bar"
+    ],
+    [
+      4,
+      "qux"
+    ],
+    [
+      2,
+      " baz"
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      3,
+      " baz"
+    ],
+    [
+      3,
+      "\n"
+    ]
+  ]
+}

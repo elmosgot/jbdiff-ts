@@ -1,0 +1,86 @@
+{
+  "name": "midLineRename",
+  "policy": "DEFAULT",
+  "before": "        $linkingCache,\n",
+  "after": "        $requestData,\n",
+  "blocks": [
+    {
+      "offsets": {
+        "start1": 0,
+        "end1": 23,
+        "start2": 0,
+        "end2": 22
+      },
+      "newlines1": 1,
+      "newlines2": 1,
+      "fragments": [
+        {
+          "startOffset1": 9,
+          "endOffset1": 21,
+          "startOffset2": 9,
+          "endOffset2": 20
+        }
+      ]
+    }
+  ],
+  "parts": [
+    [
+      2,
+      "        $"
+    ],
+    [
+      3,
+      "        $"
+    ],
+    [
+      1,
+      "linkingCache"
+    ],
+    [
+      4,
+      "requestData"
+    ],
+    [
+      2,
+      ",\n"
+    ],
+    [
+      3,
+      ",\n"
+    ]
+  ],
+  "partsSplit": [
+    [
+      2,
+      "        $"
+    ],
+    [
+      3,
+      "        $"
+    ],
+    [
+      1,
+      "linkingCache"
+    ],
+    [
+      4,
+      "requestData"
+    ],
+    [
+      2,
+      ","
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      3,
+      ","
+    ],
+    [
+      3,
+      "\n"
+    ]
+  ]
+}

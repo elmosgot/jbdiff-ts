@@ -11,12 +11,19 @@ export type TextPartType = (typeof TextPartType)[keyof typeof TextPartType];
 export type TextPart = [TextPartType, string];
 
 export class LineBlockTextIterator implements Iterable<TextPart> {
+  private readonly chars1: string[];
+  private readonly chars2: string[];
+
   constructor(
-    private readonly text1: string,
-    private readonly text2: string,
+    text1: string,
+    text2: string,
     private readonly blocks: LineBlock[],
     private readonly splitOnNewlines = false,
-  ) {}
+  ) {
+    // Offsets are code-point indices; split once and reuse (do not use String.slice).
+    this.chars1 = [...text1];
+    this.chars2 = [...text2];
+  }
 
   hasChanges(): boolean {
     let fragments = 0;
@@ -37,27 +44,26 @@ export class LineBlockTextIterator implements Iterable<TextPart> {
         const startOffset2 = block.offsets.start2 + fragment.getStartOffset2();
         const endOffset2 = block.offsets.start2 + fragment.getEndOffset2();
 
-        yield* this.yieldText(TextPartType.UNCHANGED_BEFORE, this.text1, previousEndOffset1, startOffset1);
-        yield* this.yieldText(TextPartType.UNCHANGED_AFTER, this.text2, previousEndOffset2, startOffset2);
-        yield* this.yieldText(TextPartType.REMOVED, this.text1, startOffset1, endOffset1);
-        yield* this.yieldText(TextPartType.ADDED, this.text2, startOffset2, endOffset2);
+        yield* this.yieldText(TextPartType.UNCHANGED_BEFORE, this.chars1, previousEndOffset1, startOffset1);
+        yield* this.yieldText(TextPartType.UNCHANGED_AFTER, this.chars2, previousEndOffset2, startOffset2);
+        yield* this.yieldText(TextPartType.REMOVED, this.chars1, startOffset1, endOffset1);
+        yield* this.yieldText(TextPartType.ADDED, this.chars2, startOffset2, endOffset2);
 
         previousEndOffset1 = endOffset1;
         previousEndOffset2 = endOffset2;
       }
     }
 
-    yield* this.yieldText(TextPartType.UNCHANGED_BEFORE, this.text1, previousEndOffset1, [...this.text1].length);
-    yield* this.yieldText(TextPartType.UNCHANGED_AFTER, this.text2, previousEndOffset2, [...this.text2].length);
+    yield* this.yieldText(TextPartType.UNCHANGED_BEFORE, this.chars1, previousEndOffset1, this.chars1.length);
+    yield* this.yieldText(TextPartType.UNCHANGED_AFTER, this.chars2, previousEndOffset2, this.chars2.length);
   }
 
-  private *yieldText(type: TextPartType, text: string, start: number, end: number): Generator<TextPart> {
+  private *yieldText(type: TextPartType, chars: string[], start: number, end: number): Generator<TextPart> {
     const length = end - start;
     if (length === 0) {
       return;
     }
 
-    const chars = [...text];
     const subText = chars.slice(start, end).join('');
 
     if (!this.splitOnNewlines) {

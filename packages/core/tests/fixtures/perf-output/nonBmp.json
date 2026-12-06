@@ -1,0 +1,144 @@
+{
+  "name": "nonBmp",
+  "policy": "DEFAULT",
+  "before": "a😀b\nc😁d\n",
+  "after": "a😀x\nc😂d\n",
+  "blocks": [
+    {
+      "offsets": {
+        "start1": 0,
+        "end1": 4,
+        "start2": 0,
+        "end2": 4
+      },
+      "newlines1": 1,
+      "newlines2": 1,
+      "fragments": [
+        {
+          "startOffset1": 2,
+          "endOffset1": 3,
+          "startOffset2": 2,
+          "endOffset2": 3
+        }
+      ]
+    },
+    {
+      "offsets": {
+        "start1": 4,
+        "end1": 8,
+        "start2": 4,
+        "end2": 8
+      },
+      "newlines1": 1,
+      "newlines2": 1,
+      "fragments": [
+        {
+          "startOffset1": 1,
+          "endOffset1": 2,
+          "startOffset2": 1,
+          "endOffset2": 2
+        }
+      ]
+    }
+  ],
+  "parts": [
+    [
+      2,
+      "a😀"
+    ],
+    [
+      3,
+      "a😀"
+    ],
+    [
+      1,
+      "b"
+    ],
+    [
+      4,
+      "x"
+    ],
+    [
+      2,
+      "\nc"
+    ],
+    [
+      3,
+      "\nc"
+    ],
+    [
+      1,
+      "😁"
+    ],
+    [
+      4,
+      "😂"
+    ],
+    [
+      2,
+      "d\n"
+    ],
+    [
+      3,
+      "d\n"
+    ]
+  ],
+  "partsSplit": [
+    [
+      2,
+      "a😀"
+    ],
+    [
+      3,
+      "a😀"
+    ],
+    [
+      1,
+      "b"
+    ],
+    [
+      4,
+      "x"
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      2,
+      "c"
+    ],
+    [
+      3,
+      "\n"
+    ],
+    [
+      3,
+      "c"
+    ],
+    [
+      1,
+      "😁"
+    ],
+    [
+      4,
+      "😂"
+    ],
+    [
+      2,
+      "d"
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      3,
+      "d"
+    ],
+    [
+      3,
+      "\n"
+    ]
+  ]
+}

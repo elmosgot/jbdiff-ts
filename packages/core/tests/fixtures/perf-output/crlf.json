@@ -1,0 +1,102 @@
+{
+  "name": "crlf",
+  "policy": "DEFAULT",
+  "before": "one\r\ntwo\r\nthree\r\n",
+  "after": "one\r\ntwoX\r\nthree\r\n",
+  "blocks": [
+    {
+      "offsets": {
+        "start1": 5,
+        "end1": 10,
+        "start2": 5,
+        "end2": 11
+      },
+      "newlines1": 1,
+      "newlines2": 1,
+      "fragments": [
+        {
+          "startOffset1": 0,
+          "endOffset1": 4,
+          "startOffset2": 0,
+          "endOffset2": 5
+        }
+      ]
+    }
+  ],
+  "parts": [
+    [
+      2,
+      "one\r\n"
+    ],
+    [
+      3,
+      "one\r\n"
+    ],
+    [
+      1,
+      "two\r"
+    ],
+    [
+      4,
+      "twoX\r"
+    ],
+    [
+      2,
+      "\nthree\r\n"
+    ],
+    [
+      3,
+      "\nthree\r\n"
+    ]
+  ],
+  "partsSplit": [
+    [
+      2,
+      "one\r"
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      3,
+      "one\r"
+    ],
+    [
+      3,
+      "\n"
+    ],
+    [
+      1,
+      "two\r"
+    ],
+    [
+      4,
+      "twoX\r"
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      2,
+      "three\r"
+    ],
+    [
+      2,
+      "\n"
+    ],
+    [
+      3,
+      "\n"
+    ],
+    [
+      3,
+      "three\r"
+    ],
+    [
+      3,
+      "\n"
+    ]
+  ]
+}
